@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https: http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nova uzak">
+<title>Nova uzak</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="stil.css">
+<script type="module" src="sayfa.js"></script>
+</head>
+<body>
+<main>
+<h1>Nova uzak</h1>
+<p id="uyari" class="uyari" hidden></p>
+
+<section id="gonder-bolum">
+  <h2>Söz gönder</h2>
+  <label for="soz">Nova'ya söz</label>
+  <textarea id="soz" rows="2" maxlength="300" placeholder="sonraki şarkı"></textarea>
+  <label class="satir"><input type="checkbox" id="bekle"> Araba kapalıysa sırada beklesin (10 dk)</label>
+  <button id="gonder" type="button">Gönder</button>
+</section>
+
+<section>
+  <h2>Sonuçlar</h2>
+  <ol id="sonuclar"></ol>
+</section>
+
+<section>
+  <h2>Bileklik hareketleri (tablo arabada)</h2>
+  <button id="hareket-liste" type="button">Tabloyu getir</button>
+  <table id="hareketler"><tbody></tbody></table>
+  <div class="iki">
+    <div><label for="hareket-id">Hareket</label><input id="hareket-id" maxlength="32" placeholder="sag-kaydir" autocapitalize="off"></div>
+    <div><label for="hareket-metin">Söz</label><input id="hareket-metin" maxlength="120" placeholder="sonraki şarkı"></div>
+  </div>
+  <button id="hareket-koy" type="button">Ekle / değiştir</button>
+</section>
+
+<details id="kurulum">
+  <summary>Kurulum ve eşleştirme</summary>
+  <p>Anahtarlar yalnız bu telefonda ve arabada durur; merkez sözü de cevabı da göremez. Eşleştirme metinleri merkezden
+    geçmez: elle taşınır.</p>
+  <label for="adres">Merkez adresi</label>
+  <input id="adres" type="url" placeholder="https://nova-merkez.up.railway.app" autocapitalize="off">
+  <label for="belirtec">Taşıma anahtarı (yalnız istek sınırı için)</label>
+  <input id="belirtec" type="password" autocomplete="off">
+  <label for="arac">Arabanın açık anahtarı</label>
+  <input id="arac" placeholder="nova-arac:…" autocapitalize="off">
+  <p>Arabanın parmak izi: <code id="arac-parmak">—</code> (arabanın kaydındaki "[Merkez] arabanın parmak izi" ile aynı olmalı)</p>
+  <label for="ad">Bu cihazın adı</label>
+  <input id="ad" value="telefon-1" maxlength="32" autocapitalize="off">
+  <button id="kaydet" type="button">Kaydet</button>
+  <h3>Bu cihazın açık anahtarı</h3>
+  <p>Bunu Mac'e aktar (AirDrop ya da Notlar); imzalı posta paketiyle arabaya gider.</p>
+  <textarea id="cihaz-metni" rows="3" readonly></textarea>
+  <p>Parmak izi: <code id="cihaz-parmak">—</code></p>
+  <button id="anahtar-uret" type="button">Yeni cihaz anahtarı üret</button>
+</details>
+</main>
+</body>
+</html>

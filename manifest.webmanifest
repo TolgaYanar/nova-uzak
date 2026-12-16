@@ -1,0 +1,8 @@
+{
+  "name": "Nova uzak",
+  "short_name": "Nova uzak",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "tr"
+}
